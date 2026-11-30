@@ -1,0 +1,1 @@
+const A=["care", "hand", "head", "hero-robot", "home", "joint", "lab", "retail", "stock-arm", "stock-tech"],S={};globalThis.__DBIT_ASSETS__=S;Promise.all(A.map(async k=>{const r=await fetch(`./src/assets_data/${k}.ts`);if(!r.ok)throw new Error(`Asset ${k}: ${r.status}`);const t=await r.text();S[k]=t.slice(t.indexOf('"')+1,t.lastIndexOf('"'));})).then(()=>import('./main.js'));
